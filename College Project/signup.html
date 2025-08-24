@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SignUp</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+  <section>
+    <div class="container_logo">
+        <span class="logo">
+          <h1>Scout</h1><h1 id="inner_logo">Core</h1>
+        </span>
+    <div class="main_container">
+      <div class="container">
+        <!-- Signup -->
+        <div id="signupForm">
+          <h2>Create Account</h2>
+          <div class="form-group">
+            <label>Email or Phone</label>
+            <input type="text" id="signupEmail" placeholder="Enter email or phone"/>
+          </div>
+          <div class="form-group">
+            <label>Set Password</label>
+            <input type="password" id="password" placeholder="Set password"/>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm password"/>
+          </div>
+          <div class="form-group">
+            <button onclick="createAccount()">Create Account</button>
+          </div>
+          <div class="toggle-link">Already have an account? <span onclick="showLogin()">Login</span></div>
+          <div class="message" id="signupMsg"></div>
+          <a href="index.html"><button>Back</button></a>
+        </div>
+
+        <!-- Login -->
+        <div id="loginForm" class="hidden">
+          <h2>Login</h2>
+          <div class="form-group">
+            <label>Email or Phone</label>
+            <input type="text" id="loginEmail" placeholder="Enter email or phone"/>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password"/>
+          </div>
+          <div class="form-group">
+            <button onclick="login()">Login</button>
+          </div>
+          <div class="toggle-link"><span onclick="showForgot()">Forgot Password?</span></div>
+          <div class="toggle-link">Don't have an account? <span onclick="showSignup()">Sign Up</span></div>
+          <div class="message" id="loginMsg"></div>
+          <a href="signup.html"><button>Back</button></a>
+        </div>
+
+        <!-- Forgot Password -->
+        <div id="forgotForm" class="hidden">
+          <h2>Reset Password</h2>
+          <div class="form-group">
+            <label>Email or Phone</label>
+            <input type="text" id="forgotEmail" placeholder="Enter email or phone"/>
+          </div>
+          <div class="form-group">
+            <button onclick="resetPassword()">Reset Password</button>
+          </div>
+          <div class="toggle-link">Back to <span onclick="showLogin()">Login</span></div>
+          <div class="message" id="forgotMsg"></div>
+        </div>
+      </div>
+    </div>
+    <footer>© <span id="year"></span> ScoutCore. All rights reserved.</footer>
+  </section>
+  <script src="signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Resume ATS Scanner by ScoutCore</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+<link rel="stylesheet" href="ats.css">
+</head>
+<body>
+  <header>
+    <h1>AI Resume ATS Scanner by ScoutCore</h1>
+    <p>Upload your <strong>TXT</strong> or <strong>PDF (max 2 pages)</strong> — watch AI scan and score your resume.</p>
+  </header>
+
+  <main>
+    <form id="resumeForm">
+      <div class="grid">
+        <div>
+          <label for="resumeFile">Upload Resume (PDF/TXT)</label>
+          <input type="file" id="resumeFile" accept=".pdf,.txt" required/>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <div class="actions">
+            <button type="submit">Check ATS</button>
+            <button type="button" id="resetBtn" style="background:#374151">Reset</button>  
+          </div>
+        </div>
+      </div>
+      <p id="errorMsg" class="error"></p>
+    </form>
+
+    <!-- AI scanning panel -->
+    <section class="ai-panel" id="aiPanel">
+      <div class="step"><span class="dot" id="d1"></span> Extracting text</div>
+      <div class="step"><span class="dot" id="d2"></span> Scanning sections & keywords</div>
+      <div class="step"><span class="dot" id="d3"></span> Detecting icons & links</div>
+      <div class="step"><span class="dot" id="d4"></span> Computing ATS score</div>
+      <div class="thinking" id="thinking">Thinking like a recruiter…</div>
+      <div class="progress-wrap">
+        <div class="bar"><span id="progress"></span></div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="result" id="result">
+      <div class="score-circle" id="scoreCircle">0%</div>
+      <div class="score-caption" id="scoreCaption"></div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Detected Highlights</h3>
+          <div id="highlights" class="muted">—</div>
+        </div>
+        <div class="card">
+          <h3>Suggestions to Improve</h3>
+          <ul id="suggestionsList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- New Buttons Section -->
+  <div class="new_resume">
+    <a href="cvbuild.html"><button>Create Resume with AI</button></a>
+    <a href="index.html"><button style="background:#374151;">Back</button></a>
+  </div>
+  <footer>© <span id="year"></span> ScoutCore. All rights reserved.</footer>
+
+<script src="ats.js"></script>
+</body>
+</html>

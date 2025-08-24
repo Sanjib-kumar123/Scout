@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Builder — PDF Style</title>
+  <link rel="stylesheet" href="cvbuild.css">
+</head>
+<body>
+  <header>
+    <h1>AI Resume Builder by ScoutCore</h1>
+    <div class="actions">
+      <div class="theme">
+        <label class="small">Accent</label>
+        <input type="color" id="accentPicker" value="#2563eb" />
+        <label class="small">Name Color</label>
+        <input type="color" id="namePicker" value="#111827" />
+      </div>
+      <button id="btnSuggest" class="button">✍️ Write Summary with AI</button>
+      <button id="btnReset" class="ghost">Reset</button>
+      <button id="btnPrint" class="primary">Download / Print PDF</button>
+      <a href="ats.html"><button style="background:#374151; color: white;" >Back</button></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: INPUT PANEL -->
+    <aside class="panel" id="formPanel">
+      <h2>Your Details</h2>
+      <div class="field">
+        <label>Full Name</label>
+        <input id="name" type="text" placeholder="e.g., SANJIB KUMAR MUDULI" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Professional Headline</label>
+          <input id="headline" type="text" placeholder="MCA | Java | HTML | CSS | JavaScript | React" />
+        </div>
+        <div class="field">
+          <label>Profile Photo</label>
+          <input id="photo" type="file" accept="image/*" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Phone</label><input id="phone" type="text" placeholder="+91-XXXXXXXXXX" /></div>
+        <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>LinkedIn URL</label><input id="linkedin" type="url" placeholder="https://www.linkedin.com/in/username" /></div>
+        <div class="field"><label>Location</label><input id="location" type="text" placeholder="City, State" /></div>
+      </div>
+
+      <div class="field">
+        <label>Summary</label>
+        <textarea id="summary" placeholder="Short professional summary..."></textarea>
+        <div class="small">Tip: Click “Write Summary” in the top bar for an AI suggestion.</div>
+      </div>
+
+      <!-- Education -->
+      <h2>Education</h2>
+      <div id="eduList" class="list"></div>
+      <button class="button" onclick="addEdu()">+ Add Education</button>
+
+      <!-- Skills -->
+      <h2 style="margin-top:16px">Technical Skills</h2>
+      <div class="field"><label>Skills (comma separated)</label><input id="skills" type="text" placeholder="C, Java, JavaScript, React, MySQL" /></div>
+
+      <!-- Projects -->
+      <h2 style="margin-top:16px">Projects</h2>
+      <div id="projList" class="list"></div>
+      <button class="button" onclick="addProject()">+ Add Project</button>
+
+      <!-- Internships -->
+      <h2 style="margin-top:16px">Internships</h2>
+      <div id="internList" class="list"></div>
+      <button class="button" onclick="addIntern()">+ Add Internship</button>
+
+      <!-- Courses -->
+      <h2 style="margin-top:16px">Courses</h2>
+      <div id="courseList" class="list"></div>
+      <button class="button" onclick="addCourse()">+ Add Course</button>
+
+      <!-- Achievements -->
+      <h2 style="margin-top:16px">Achievements</h2>
+      <div id="achList" class="list"></div>
+      <button class="button" onclick="addAchievement()">+ Add Achievement</button>
+
+      <!-- Languages -->
+      <h2 style="margin-top:16px">Languages</h2>
+      <div id="langList" class="list"></div>
+      <button class="button" onclick="addLanguage()">+ Add Language</button>
+    </aside>
+
+    <!-- RIGHT: RESUME SHEET -->
+    <section class="sheet">
+      <div class="resume" id="resume">
+        <!-- Header -->
+        <div class="resume-header">
+          <img id="avatar" class="avatar" src="" alt="Profile" style="display:none" />
+          <div class="title-area">
+            <div class="name" id="vName">Your Name</div>
+            <div class="headline" id="vHeadline">Your headline here</div>
+            <div class="contacts" id="vContacts">
+              <span id="vPhone"></span>
+              <span id="vEmail"></span>
+              <span id="vLinkedin"></span>
+              <span id="vLocation"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-column body -->
+        <div class="grid">
+          <div>
+            <div class="section">
+              <h3>Summary</h3>
+              <div id="vSummary" class="item-line small">Write a short professional summary...</div>
+            </div>
+            <div class="section">
+              <h3>Education</h3>
+              <div id="vEdu"></div>
+            </div>
+            <div class="section">
+              <h3>Projects</h3>
+              <div id="vProj"></div>
+            </div>
+          </div>
+          <div>
+            <div class="section">
+              <h3>Internships</h3>
+              <div id="vIntern"></div>
+            </div>
+            <div class="section">
+              <h3>Technical Skill</h3>
+              <div id="vSkills" class="tags"></div>
+            </div>
+            <div class="section">
+              <h3>Courses</h3>
+              <div id="vCourse"></div>
+            </div>
+            <div class="section">
+              <h3>Achievements</h3>
+              <div id="vAch"></div>
+            </div>
+            <div class="section">
+              <h3>Languages</h3>
+              <div id="vLang"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="cvbuild.js"></script>
+</body>
+</html>

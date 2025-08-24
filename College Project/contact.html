@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    :root{
+        --card: #151a2e;
+    }
+    /* ---------- GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: rgb(14, 14, 84);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(106,211,255,.12);
+      color: #d9f6ff;
+      font-size: 12px;
+      letter-spacing: .3px;
+      border: 1px solid rgba(106,211,255,.25);
+    }
+
+    .core{
+      display: flex;
+      justify-content: center;
+    }
+
+    #core{
+      color: rgb(6, 172, 238);
+    }
+
+    h1{
+        font-size: clamp(32px, 6vw, 48px);
+    }
+
+    .subtitle{
+      margin: 0 auto;
+      max-width: 780px;
+      font-size: clamp(15px, 2.2vw, 18px);
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+      from {
+        opacity:0; 
+        transform:translateY(-20px);
+    }
+      to {
+        opacity:1; 
+        transform:translateY(0);
+    }
+    }
+
+    .card {
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00)), var(--card);
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #00c6ff;
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-weight: bold;
+      margin-top: 8px;
+      color: red;
+    }
+
+    footer{
+      margin-top: 46px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 600px) {
+      .card img {
+        width: 100px;
+        height: 100px;
+      }
+      .card h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Logo -->
+  <header>
+    <span class="badge" aria-label="Project name">📞 Contact Us</span>
+    <div class="core">
+        <h1>Scout</h1>
+        <h1 id="core">Core</h1>
+      </div>
+      <p class="subtitle">
+        It is designed to showcase the core team members in a professional and visually appealing layout.
+      </p>
+  </header>
+
+  <!-- Contact Cards -->
+  <div class="container">
+    <!-- Leader -->
+    <div class="card">
+      <img src="images/sanjib pic.jpg" alt="Leader Photo">
+      <h2>Sanjib Kumar Muduli</h2>
+      <p>Email: sanjib8officework@gmail.com</p>
+      <p>Department: MCA</p>
+      <p class="role">Team Leader</p>
+    </div>
+
+    <!-- Co-Leader -->
+    <div class="card">
+      <img src="images/saismita photo.png" alt="Co-Leader Photo">
+      <h2>Saismita Devi</h2>
+      <p>Email: saismitadevi@gmail.com</p>
+      <p>Department: MCA</p>
+      <p class="role">Co-Leader</p>
+    </div>
+
+    <!-- Team Member 1 -->
+    <div class="card">
+      <img src="images/chandra photo.jpg" alt="Team Member Photo">
+      <h2>Chandra Sekhar Rout</h2>
+      <p>Department: MCA</p>
+      <p class="role">Team Member</p>
+    </div>
+
+    <!-- Team Member 2 -->
+    <div class="card">
+      <img src="images/janmanjay photo.jpg" alt="Team Member Photo">
+      <h2>Janmajay Mohapatra</h2>
+      <p>Department: MCA</p>
+      <p class="role">Team Member</p>
+    </div>
+  </div>
+  <footer>© <span id="year"></span> ScoutCore. All rights reserved.</footer>
+</body>
+</html>

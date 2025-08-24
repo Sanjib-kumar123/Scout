@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Face Detection → Books Recommender</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="emotion.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><span class="dot"></span><span>Emotion → Books by ScoutCore</span></div>
+    <div class="hint">Private: all processing happens in your browser. Grant the camera permission to begin.</div>
+  </header>
+
+  <div class="container">
+    <!-- LEFT: Webcam & Controls -->
+    <section class="panel left">
+      <div class="controls">
+        <button id="btnStart" class="primary">▶ Start Camera</button>
+        <button id="btnStop" class="secondary" disabled>⏹ Stop</button>
+        <button id="btnPause" class="secondary" disabled>⏸ Pause</button>
+        <button id="btnResume" class="secondary" disabled>▶ Resume</button>
+        <select id="selBackend" title="Select TFJS backend">
+          <option value="webgl">webgl (fastest)</option>
+          <option value="wasm">wasm (portable)</option>
+          <option value="cpu">cpu (fallback)</option>
+        </select>
+      </div>
+      <div class="status">
+        <div class="chip">Model: <b id="modelStatus">loading…</b></div>
+        <div class="chip">FPS: <b id="fps">0</b></div>
+        <div class="chip">Dominant Emotion: <b id="dominant">—</b></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <p class="hint">Tip: we only refresh recommendations when your dominant emotion changes, so you won’t get a new list every frame.
+      </p>
+    </section>
+
+    <!-- RIGHT: Book Recommendations -->
+    <section class="panel right">
+      <h2 style="margin:4px 0 10px">Recommended Books <span id="emoTag" class="tag" style="display:none"></span></h2>
+      <div id="bookGrid" class="books"></div>
+      <div id="empty" class="empty">No emotion detected yet. Look at the camera and click <b>Start Camera</b>.</div>
+    </section>
+  </div>
+
+  <footer>
+    Models & library by <a href="https://github.com/vladmandic/face-api" target="_blank" rel="noreferrer">@vladmandic/face-api</a>. All ML runs in-browser. ©ScoutCore. All rights reserved.
+  </footer>
+
+  <!-- FaceAPI (bundles TensorFlow.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+  <script src="emotion.js"></script>
+</body>
+</html>

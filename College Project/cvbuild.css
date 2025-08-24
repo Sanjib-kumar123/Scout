@@ -1,0 +1,89 @@
+:root{
+      --bg:#f6f8fb;
+      --paper:#ffffff;
+      --ink:#1f2937; /* slate-800 */
+      --muted:#6b7280; /* gray-500 */
+      --accent:#2563eb; /* blue-600 */
+      --accent-soft:#e0edff;
+      --border:#e5e7eb;
+      --grad1:#ff8a00;
+      --grad2:#e52e71;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans",sans-serif;color:var(--ink);background:rgb(14, 14, 84);}
+    header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--grad1),var(--grad2));border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .theme .small{
+      color: white;
+      font-weight: bold;
+    }
+    header h1{font-size:18px;margin:0;font-weight:700}
+    header .actions{display:flex;gap:8px;flex-wrap:wrap}
+    button, .button{appearance:none;border:1px solid var(--border);background:var(--paper);padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+    button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    button.ghost{background:transparent}
+    main{display:grid;grid-template-columns:minmax(320px, 480px) 1fr;gap:18px;padding:16px;max-width:1400px;margin:0 auto}
+
+    /* Panel (form) */
+    .panel{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:16px;max-height:calc(100dvh - 90px);overflow:auto;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+    .panel h2{margin:8px 0 14px 0;font-size:16px}
+    .field{margin-bottom:12px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="file"], textarea, select{
+      width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)
+    }
+    textarea{min-height:90px;resize:vertical}
+    .chipbar{display:flex;gap:6px;flex-wrap:wrap}
+    .chip{border:1px dashed var(--border);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+    .small{font-size:12px;color:var(--muted)}
+
+    .list{display:flex;flex-direction:column;gap:10px}
+    .list .item{border:1px solid var(--border);border-radius:12px;padding:12px}
+    .list .item .row{grid-template-columns:1fr 1fr 1fr}
+    .item-actions{display:flex;gap:8px;margin-top:8px}
+
+    /* Resume preview */
+    .sheet{background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:28px 28px 36px 28px;box-shadow:0 10px 30px rgba(17,24,39,.08);}
+    .resume{max-width:900px;margin:0 auto}
+
+    /* Header */
+    .resume-header{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;border-bottom:2px solid var(--border);padding-bottom:16px;margin-bottom:14px}
+    .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+    .title-area{display:flex;flex-direction:column;gap:6px}
+    .name{font-size:32px;line-height:1.1;font-weight:800}
+    .headline{font-weight:600;color:var(--accent)}
+    .contacts{display:flex;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:13px}
+    .contacts span{display:flex;gap:6px;align-items:center}
+
+    /* Body two-column */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .section{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+    .section h3{margin:0 0 8px 0;font-size:14px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+    .item-line{margin:6px 0}
+    .item-line b{font-weight:700}
+    ul{margin:6px 0 0 18px}
+
+    /* Tags/skills */
+    .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--accent-soft);font-size:12px}
+
+    /* Theme controls */
+    .theme{display:flex;gap:10px;align-items:center}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      main{grid-template-columns:1fr;}
+      .resume-header{grid-template-columns:80px 1fr}
+      .avatar{width:80px;height:80px}
+      .name{font-size:24px}
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* Print */
+    @media print{
+      header, .panel{display:none}
+      body{background:#fff}
+      main{padding:0}
+      .sheet{border:none;box-shadow:none;padding:0}
+    }
